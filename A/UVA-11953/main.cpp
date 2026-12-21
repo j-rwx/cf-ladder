@@ -10,7 +10,6 @@ vector<vector<int>> directions = {
     {-1, 0},
     {1, 0}
 };
-// just perform dfs and count # of ships..
 void dfs(vector<string>& grid, vector<vector<bool>>& seen, int r, int c, int grid_size) {
     for (auto& d : directions) {
         int new_r = r + d[0];
@@ -64,12 +63,12 @@ int main() {
             for (int c = 0; c < grid_size; c++) {
                 char letter = lookup[r][c];
 
-                if (letter != 'x') {
+                if (letter != 'x' || seen[r][c]) {
                     continue;
                 }
 
                 seen[r][c] = true;
-                // dfs(lookup,seen,r,c,grid_size);
+                dfs(lookup,seen,r,c,grid_size);
                 res++;
             }
         }

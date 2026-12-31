@@ -62,16 +62,17 @@ vector<int> convert(int n) {
 
 
 vector<int> prime_factors(int n) {
-    int start = 2;
-
     vector<int> res;
 
-    while (n > 1) {
-        while (n % start == 0) {
-            n /= start;
-            res.push_back(start);
+    for (int i = 2; i * i <= n; i++) {
+        while (n % i == 0) {
+            res.push_back(i);
+            n /= i;
         }
-        start++;
+    }
+
+    if (n > 1) {
+        res.push_back(n);
     }
 
     return res;
